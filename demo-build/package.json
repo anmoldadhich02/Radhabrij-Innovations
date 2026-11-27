@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"python3 prepare.py && node bundle.cjs"},"dependencies":{"@electric-sql/pglite":"0.4.3","esbuild":"0.25.12","react":"19.2.8","react-dom":"19.2.8"}}

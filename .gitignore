@@ -1,0 +1,19 @@
+# Local files and credentials
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+node_modules_backup/
+.gemini/
+.vercel/
+# Local previews and working backups
+*-error.log
+before-*.html
+*.zip
+
+demo-build/generated/
+
+dist/
