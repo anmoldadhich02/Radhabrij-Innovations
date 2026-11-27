@@ -1,6 +1,6 @@
 # RadhaBrij Innovations — Website Demo
 
-The company website and interactive RadhaBrij CRM and Architrack ERP prototypes. The bundled ERP repository provides the original client, API controllers and database schema. The public demo runs those dashboards and SQL operations locally in the browser.
+The company website and interactive RadhaBrij CRM and Architrack ERP prototypes. The public demo runs those dashboards and SQL operations locally in the browser.
 
 ## Pages
 
