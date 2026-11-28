@@ -60,27 +60,41 @@ document.addEventListener("DOMContentLoaded", () => {
     animateStats();
   }
 
-  // 2) Desktop & Mobile Navigation Active link switching
-  const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
+  // 2) Smooth scrolling & Active link updates
+  const videoNavLinks = document.querySelectorAll(".video-hero-viewport .nav-link, .mobile-nav-link");
+
+  const updateActiveNav = (targetId) => {
+    videoNavLinks.forEach((link) => {
       const href = link.getAttribute("href");
-      if (href && href.startsWith("#")) {
-        navLinks.forEach((l) => {
-          if (l.getAttribute("href") === href) {
-            l.classList.add("active");
-          } else {
-            l.classList.remove("active");
-          }
-        });
+      if (href === "#" + targetId || (targetId === "main" && href === "#home")) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
       }
     });
-  });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            updateActiveNav(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
+    );
+
+    ["home", "products", "explore", "contact"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+  }
 
   // 3) Mobile Menu Toggle & Overlay
   const burger = document.querySelector(".mobile-burger");
   const overlay = document.getElementById("mobile-menu-overlay");
-  const menuSheet = document.getElementById("mobile-menu");
 
   const openMobileMenu = () => {
     if (!overlay || !burger) return;
