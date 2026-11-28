@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { rootMargin: "-15% 0px -65% 0px", threshold: 0 }
     );
 
-    ["home", "products", "explore", "contact"].forEach((id) => {
+    ["home", "capabilities", "products", "explore", "contact"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });
@@ -144,4 +144,145 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // 4) Master Web Animations Timeline for Capabilities Section
+  const initCapabilitiesAnimation = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const capSection = document.getElementById("capabilities");
+    if (!capSection) return;
+
+    let hasRun = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasRun) {
+            hasRun = true;
+            runCapabilitiesTimeline(capSection);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(capSection);
+
+    function runCapabilitiesTimeline(section) {
+      const strip = section.querySelector(".cap-strip");
+      const rule = section.querySelector(".cap-strip-rule");
+      const headline = section.querySelector(".cap-headline");
+      const amberWord = section.querySelector(".cap-amber");
+      const lede = section.querySelector(".cap-lede");
+      const cards = section.querySelectorAll(".cap-card");
+      const radar = section.querySelector(".radar-svg");
+      const chart = section.querySelector(".chart-svg");
+      const report = section.querySelector(".report-svg");
+
+      // Strip items rise
+      if (strip) {
+        strip.animate(
+          [
+            { opacity: 0, transform: "translateY(16px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+
+      // Rule after 01 draws
+      if (rule) {
+        rule.animate(
+          [
+            { transform: "scaleX(0)", opacity: 0 },
+            { transform: "scaleX(1)", opacity: 1 }
+          ],
+          { duration: 600, delay: 180, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+
+      // Headline rises inside fixed mask
+      if (headline) {
+        headline.animate(
+          [
+            { opacity: 0, transform: "translateY(100%)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 800, delay: 120, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+
+      // "Clarity" fades up and glows
+      if (amberWord) {
+        amberWord.animate(
+          [
+            { opacity: 0, filter: "drop-shadow(0 0 0 rgba(233,147,30,0))" },
+            { opacity: 1, filter: "drop-shadow(0 0 20px rgba(233,147,30,0.45))" }
+          ],
+          { duration: 900, delay: 240, easing: "ease-out", fill: "forwards" }
+        );
+      }
+
+      // Lede settles
+      if (lede) {
+        lede.animate(
+          [
+            { opacity: 0, transform: "translateY(14px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 750, delay: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+
+      // Cards rise in reading order
+      cards.forEach((card, index) => {
+        card.animate(
+          [
+            { opacity: 0, transform: "translateY(36px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 800, delay: 380 + index * 140, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      });
+
+      // Radar pops in from 72%
+      if (radar) {
+        radar.animate(
+          [
+            { opacity: 0, transform: "scale(0.72)" },
+            { opacity: 1, transform: "scale(1.04)" },
+            { opacity: 1, transform: "scale(1)" }
+          ],
+          { duration: 900, delay: 520, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "forwards" }
+        );
+      }
+
+      // Chart wipes up
+      if (chart) {
+        chart.animate(
+          [
+            { clipPath: "inset(100% 0 0 0)", opacity: 0 },
+            { clipPath: "inset(0% 0 0 0)", opacity: 1 }
+          ],
+          { duration: 850, delay: 660, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+
+      // Report sheets wipe in from the left
+      if (report) {
+        report.animate(
+          [
+            { clipPath: "inset(0 100% 0 0)", opacity: 0 },
+            { clipPath: "inset(0 0% 0 0)", opacity: 1 }
+          ],
+          { duration: 850, delay: 800, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }
+    }
+  };
+
+  initCapabilitiesAnimation();
+
 });
