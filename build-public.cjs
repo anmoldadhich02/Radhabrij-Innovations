@@ -1,6 +1,8 @@
-// Vercel serves this directory exclusively. The upstream ERP contains private server files.
-const {cpSync, mkdirSync} = require('node:fs');
+const {cpSync, mkdirSync, existsSync} = require('node:fs');
 mkdirSync('dist', {recursive:true});
-for (const asset of ['index.html','styles.css','app.js','radhabrij-logo.svg','crm','erp']) {
-  cpSync(asset, 'dist/' + asset, {recursive:true});
+const assets = ['index.html', 'styles.css', 'main.js', 'assets', 'fonts', 'crm', 'erp'];
+for (const asset of assets) {
+  if (existsSync(asset)) {
+    cpSync(asset, 'dist/' + asset, {recursive:true});
+  }
 }
