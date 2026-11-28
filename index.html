@@ -36,14 +36,17 @@
 
   <!-- ==================== 1. TOP-FOLD: FULL-BLEED VIDEO LANDING PAGE ==================== -->
   <section class="video-hero-viewport" id="home">
-    <!-- Full-viewport cover video -->
+    <!-- Full-viewport WebGL recolored video & atmospheric overlays -->
     <div class="bg">
-      <video class="bg-video" autoplay muted loop playsinline>
+      <canvas class="hero-webgl-canvas" aria-hidden="true"></canvas>
+      <video class="bg-video" autoplay muted loop playsinline crossorigin="anonymous">
         <source
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4"
           type="video/mp4"
         >
       </video>
+      <div class="bg-recolor-overlay" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
     </div>
 
     <div class="page-hero">
@@ -113,7 +116,7 @@
             </div>
           </div>
           <div class="trust-pill">
-            <span>Trusted by 2000+ Enterprises</span>
+            <span>Trusted by <strong class="gold-accent">2000+</strong> Enterprises</span>
           </div>
         </div>
 
