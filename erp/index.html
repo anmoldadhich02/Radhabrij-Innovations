@@ -1,16 +1,435 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Architrack ERP · RadhaBrij Innovations</title>
-<link rel="stylesheet" href="demo.css"><script defer src="shell.js"></script></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RadhaBrij ERP & Mobile POS · RadhaBrij Innovations</title>
+  <meta name="description" content="Experience RadhaBrij ERP: A powerful, unified platform for retail POS billing, intelligent inventory, batch manufacturing, and OTP-verified doorstep deliveries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist:wght@100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css?v=erp-2">
+  <script defer src="shell.js?v=erp-2"></script>
+  <script src="../assets/site-theme.js"></script>
+  <link rel="stylesheet" href="../assets/site-theme.css">
+</head>
 <body>
-<header class="top"><a href="../index.html"><img src="../radhabrij-logo.svg" alt="">RadhaBrij Innovations</a><nav><a href="../crm/index.html">CRM demo</a><a href="../index.html">Home</a></nav></header>
-<main class="stage">
-<section class="intro"><p class="eyebrow">ARCHITECTURE PRACTICE WORKSPACE</p><h1>From studio<br>to site.</h1><p>See how Architrack brings project assignments, drawing checklists, time tracking and site visits together.</p><a class="primary" href="#device">Try the ERP demo ↓</a></section>
-<section id="device" aria-label="Mobile ERP demo">
-<div class="toolbar"><strong>LIVE APP DEMO</strong><button id="theme" aria-pressed="false">Dark mode</button><button id="expand" aria-pressed="false">Expand</button></div>
-<div class="phone"><div class="screen"><div class="island" aria-hidden="true"></div><iframe title="Interactive Architrack ERP" src="workspace/app.html"></iframe></div></div>
-</section>
-<aside class="controls"><p class="eyebrow">YOUR DEMO CONTROLS</p><h2>Try a workflow.</h2><p>Open Menu in the studio to browse projects, employees, site visits and reports. Choose an account using View as to explore its role.</p><p class="hint">Changes are saved in this browser. Reset restores the fictional studio records.</p></aside>
-</main>
-</body></html>
+  <!-- Ambient Atmospheric Lighting -->
+  <div class="page-ambient-mesh" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+
+  <!-- ==================== FLOATING GLASS PILL NAVIGATION ==================== -->
+  <div class="site-navigation">
+    <header class="header">
+      <a href="../index.html" class="logo-btn" aria-label="RadhaBrij Innovations Homepage">
+        <img src="../assets/rb-header.svg" alt="" width="46" height="21" class="logo-img">
+        <span>Radhabrij <small>Innovations</small></span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#capabilities" class="nav-link">Solutions</a>
+        <a href="#hero" class="nav-link active" aria-current="page">RadhaBrij ERP</a>
+        <a href="../crm/index.html" class="nav-link">CRM Demo</a>
+        <a href="../#about" class="nav-link">About</a>
+        <a href="../#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="site-nav-actions">
+        <button type="button" class="site-theme-toggle" aria-label="Light theme" aria-pressed="false" title="Switch to light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <a href="../#contact" class="sign-in-btn">Let’s Talk <span aria-hidden="true">↗</span></a>
+
+      <!-- Mobile hamburger toggle -->
+      <button type="button" class="mobile-burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+      </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Sheet Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay" hidden>
+      <nav id="mobile-menu" class="mobile-menu-sheet" aria-label="Mobile Navigation">
+        <div class="mobile-nav-links">
+          <a href="../index.html" class="mobile-nav-link">Home</a>
+          <a href="../index.html#capabilities" class="mobile-nav-link">Solutions</a>
+          <a href="#hero" class="mobile-nav-link active">RadhaBrij ERP</a>
+          <a href="../crm/index.html" class="mobile-nav-link">CRM Demo</a>
+          <a href="../#about" class="mobile-nav-link">About</a>
+          <a href="../#contact" class="mobile-nav-link">Contact</a>
+        </div>
+        <a href="../#contact" class="mobile-sign-in">Let’s Talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== TWO-COLUMN HERO SECTION ==================== -->
+  <main id="hero" class="erp-hero">
+    <!-- Left Column: Product Positioning & Value -->
+    <section class="erp-hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        <span>RADHABRIJ ERP — BUILT FOR BETTER BUSINESS</span>
+      </div>
+
+      <h1>
+        Your business.
+        <span class="gradient-line">In perfect sync.</span>
+      </h1>
+
+      <p class="hero-lead">
+        From the first sale to the final delivery, bring your entire business together. Manage billing, inventory, production and finances with one powerful, easy-to-use platform.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="#device">Explore live demo ↓</a>
+        <a class="btn-secondary" href="mailto:radhabrijinnovations@gmail.com?subject=RadhaBrij%20ERP%20Inquiry">Talk to our team</a>
+      </div>
+
+      <div class="hero-value-statement">
+        Less complexity. More control. Better business.
+      </div>
+
+      <div class="hero-pills">
+        <div class="hero-pill-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>GST Invoicing</span>
+        </div>
+        <div class="hero-pill-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Fabric Roll & Mfg</span>
+        </div>
+        <div class="hero-pill-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>OTP Doorstep Delivery</span>
+        </div>
+        <div class="hero-pill-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Audited Reports</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Flagship Titanium Smartphone Showcase -->
+    <section id="device" aria-label="Interactive Mobile ERP Showcase">
+      <div class="toolbar">
+        <div class="live-badge">
+          <span class="live-indicator-dot"></span>
+          <span>LIVE INTERACTIVE DEMO</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="theme" class="toolbar-btn" aria-pressed="true" type="button">Light Mode</button>
+          <button id="reset-demo-btn" class="toolbar-btn" type="button">Reset</button>
+          <button id="expand" class="toolbar-btn" aria-pressed="false" type="button">Expand</button>
+        </div>
+      </div>
+
+      <div class="erp-device-scene">
+        <!-- Dedicated isolated smartphone chassis -->
+        <div class="erp-device-chassis" id="phone-chassis">
+          <!-- Discrete Physical Hardware Side Buttons -->
+          <div class="erp-hardware-action" aria-hidden="true" title="Action Button"></div>
+          <div class="erp-hardware-volume-up" aria-hidden="true" title="Volume Up"></div>
+          <div class="erp-hardware-volume-down" aria-hidden="true" title="Volume Down"></div>
+          <div class="erp-hardware-power" aria-hidden="true" title="Power Key"></div>
+
+          <!-- Recessed Black Display Bezel -->
+          <div class="erp-device-bezel">
+            <!-- Display Screen Container -->
+            <div class="erp-device-screen">
+              <!-- Authentic Dynamic Island -->
+              <div class="erp-dynamic-island" aria-hidden="true">
+                <div class="island-sensor"></div>
+                <div class="island-camera"></div>
+              </div>
+
+              <!-- Optical Surface Glare -->
+              <div class="erp-screen-glare" aria-hidden="true"></div>
+
+              <!-- Internal Full-Height Application Viewport -->
+              <div class="erp-app-viewport">
+                <iframe id="erp-iframe" title="Interactive RadhaBrij ERP Application" src="app.html?v=erp-2"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grounding Realistic Contact Shadow -->
+        <div class="erp-device-shadow" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CAPABILITIES SECTION (3x2 Glass Cards Grid) ==================== -->
+  <section id="capabilities" class="erp-section">
+    <div class="section-header">
+      <div class="section-eyebrow">COMPREHENSIVE CAPABILITIES</div>
+      <h2 class="section-title">Engineered for every corner of your business.</h2>
+      <p class="section-subtitle">Six core operational modules built to eliminate manual friction, reduce human error, and keep your entire team aligned.</p>
+    </div>
+
+    <div class="capabilities-grid">
+      <!-- Card 1: Sell Smarter -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="capability-meta">POINT OF SALE & BILLING</div>
+        <h3>Sell smarter.</h3>
+        <p>Fast, reliable POS invoicing with automatic GST tax splits (CGST + SGST), instant customer search, barcode scanning, and multi-format thermal receipt generation.</p>
+      </article>
+
+      <!-- Card 2: Know Your Stock -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <div class="capability-meta">INTELLIGENT INVENTORY</div>
+        <h3>Know your stock.</h3>
+        <p>Real-time inventory levels across retail shelves and warehouses. Low-stock thresholds trigger proactive alerts before shortages disrupt customer fulfillment.</p>
+      </article>
+
+      <!-- Card 3: Make More. Waste Less -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div class="capability-meta">BATCH MANUFACTURING</div>
+        <h3>Make more. Waste less.</h3>
+        <p>Formulate multi-item bills of materials, record precise fabric roll usage and cutting scrap, allocate labor costs, and receive finished stock straight into inventory.</p>
+      </article>
+
+      <!-- Card 4: Deliver with Confidence -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="capability-meta">DOORSTEP DISPATCH</div>
+        <h3>Deliver with confidence.</h3>
+        <p>Eliminate dispute risks with 4-digit customer verification OTPs at the delivery doorstep. Drivers log delivery confirmation and timestamped handover in real time.</p>
+      </article>
+
+      <!-- Card 5: See the Bigger Picture -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="capability-meta">FINANCIAL REPORTING</div>
+        <h3>See the bigger picture.</h3>
+        <p>Gain absolute clarity over daily revenues, tax liabilities, and sales performance by category. Single-click CSV export ready for seamless ingestion into Tally or CA software.</p>
+      </article>
+
+      <!-- Card 6: One Team. One System -->
+      <article class="capability-card">
+        <div class="capability-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="capability-meta">ROLE-BASED ACCESS CONTROL</div>
+        <h3>One team. One system.</h3>
+        <p>Configure dedicated permission tiers for Owners, Managers, Accountants, Sales Staff, and Warehouse teams to maintain strict governance over sensitive business data.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE WORKFLOW EXPLORER ==================== -->
+  <section id="workflows" class="erp-section">
+    <div class="workflow-explorer">
+      <div class="section-header" style="margin-bottom: 36px;">
+        <div class="section-eyebrow">SEE IT IN ACTION</div>
+        <h2 class="section-title">Don’t just read about it. Experience it.</h2>
+        <p class="section-subtitle">Select any operational workflow below to see the exact sequence. Click "Launch in Smartphone" to test it live inside the interactive demo above.</p>
+      </div>
+
+      <!-- Workflow Tab Selector -->
+      <div class="workflow-nav" role="tablist">
+        <button class="workflow-tab-btn active" data-target="wf-pos" data-tab="billing" role="tab" aria-selected="true" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          <span>Create a POS Sale</span>
+        </button>
+        <button class="workflow-tab-btn" data-target="wf-inventory" data-tab="inventory" role="tab" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Audit Inventory</span>
+        </button>
+        <button class="workflow-tab-btn" data-target="wf-batch" data-tab="dashboard" role="tab" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+          <span>Run Batch Production</span>
+        </button>
+        <button class="workflow-tab-btn" data-target="wf-delivery" data-tab="dashboard" role="tab" aria-selected="false" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Verify Delivery OTP</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: POS Sale -->
+      <div id="wf-pos" class="workflow-panel active" role="tabpanel">
+        <div class="workflow-steps-grid">
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 01</span>
+            <h4>Select Customer & Cart</h4>
+            <p>Pick an existing client or create a new profile. Search products or tap quick-add chips to load mattresses, fabrics, or accessories.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 02</span>
+            <h4>Auto Tax & Discount</h4>
+            <p>The system computes state GST breakdown in real time with line-item discounts, applying compliant tax rates effortlessly.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 03</span>
+            <h4>Print Invoice & Decrement Stock</h4>
+            <p>Complete checkout via Cash, UPI, or Card. Stock is instantly decremented in the inventory catalog, and a thermal invoice is ready.</p>
+          </div>
+        </div>
+        <div class="workflow-action-bar">
+          <div class="workflow-action-bar-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Navigates the smartphone screen directly to the Point of Sale module.</span>
+          </div>
+          <button class="launch-workflow-btn" data-launch="billing" type="button">
+            <span>Launch in Smartphone</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Inventory -->
+      <div id="wf-inventory" class="workflow-panel" role="tabpanel">
+        <div class="workflow-steps-grid">
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 01</span>
+            <h4>Check Real-time Stock Levels</h4>
+            <p>Review unit quantities across finished goods and raw materials with color-coded status badges for instant visibility.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 02</span>
+            <h4>Track Fabric Rolls</h4>
+            <p>Inspect meter lengths, roll lot IDs, and fabric grades for high-density foam and upholstery rolls with zero discrepancies.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 03</span>
+            <h4>Reorder Threshold Alerts</h4>
+            <p>Items falling below critical inventory minimums are flagged automatically to prevent warehouse stockouts.</p>
+          </div>
+        </div>
+        <div class="workflow-action-bar">
+          <div class="workflow-action-bar-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Navigates the smartphone screen directly to the Inventory management module.</span>
+          </div>
+          <button class="launch-workflow-btn" data-launch="inventory" type="button">
+            <span>Launch in Smartphone</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Batch Production -->
+      <div id="wf-batch" class="workflow-panel" role="tabpanel">
+        <div class="workflow-steps-grid">
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 01</span>
+            <h4>Configure Production Batch</h4>
+            <p>Open Batch Mfg from Home. Select product line (e.g. Orthopedic Mattress 72x36), set quantity, and review bill of materials.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 02</span>
+            <h4>Record Raw Material Usage</h4>
+            <p>Log meters of jacquard fabric consumed, foam sheets processed, and scrap waste percentage for accurate batch costing.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 03</span>
+            <h4>Receive Finished Goods</h4>
+            <p>Finalize the batch to automatically increment finished stock in the warehouse ready for store delivery and dispatch.</p>
+          </div>
+        </div>
+        <div class="workflow-action-bar">
+          <div class="workflow-action-bar-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Navigates the smartphone screen to Home where you can tap Batch Mfg.</span>
+          </div>
+          <button class="launch-workflow-btn" data-launch="dashboard" type="button">
+            <span>Launch in Smartphone</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 4: Doorstep Delivery OTP -->
+      <div id="wf-delivery" class="workflow-panel" role="tabpanel">
+        <div class="workflow-steps-grid">
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 01</span>
+            <h4>View Pending Dispatches</h4>
+            <p>Tap Deliveries on the dashboard. Review pending delivery orders with customer addresses and assigned delivery agents.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 02</span>
+            <h4>Enter 4-Digit Customer OTP</h4>
+            <p>At the customer's doorstep, enter the secure 4-digit code provided on the customer's invoice or mobile message.</p>
+          </div>
+          <div class="workflow-step-card">
+            <span class="workflow-step-badge">Step 03</span>
+            <h4>Instant Status Update</h4>
+            <p>Once verified, the dispatch status updates immediately to Delivered with timestamped confirmation across the company network.</p>
+          </div>
+        </div>
+        <div class="workflow-action-bar">
+          <div class="workflow-action-bar-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Navigates the smartphone screen to Home where you can tap Deliveries.</span>
+          </div>
+          <button class="launch-workflow-btn" data-launch="dashboard" type="button">
+            <span>Launch in Smartphone</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CLOSING CTA SECTION ==================== -->
+  <section class="erp-section">
+    <div class="erp-cta-wrapper">
+      <div class="erp-cta-content">
+        <div class="section-eyebrow" style="margin-bottom: 20px;">ENTERPRISE IMPLEMENTATION</div>
+        <h2>Built around your business.</h2>
+        <p>Every business works differently. We build software that fits the way you work today and grows with you tomorrow.</p>
+        <div class="erp-cta-buttons">
+          <a class="btn-primary" href="mailto:radhabrijinnovations@gmail.com?subject=Build%20Custom%20RadhaBrij%20ERP">Let’s build your ERP ↗</a>
+          <a class="btn-secondary" href="../index.html#capabilities">Explore our solutions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SITE FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../radhabrij-logo.svg" alt="" width="36" height="18">
+        <div>
+          <span>Radhabrij Innovations</span>
+          <small>Next-Gen Enterprise Technologies</small>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#capabilities">Solutions</a>
+        <a href="#hero">RadhaBrij ERP</a>
+        <a href="../crm/index.html">CRM Demo</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <div>&copy; 2026 RadhaBrij Innovations Pvt. Ltd. All rights reserved.</div>
+      <div>Designed with precision for ambitious businesses.</div>
+    </div>
+  </footer>
+</body>
+</html>

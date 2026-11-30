@@ -3,68 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#152b29">
-  <meta name="description" content="RadhaBrij Innovations. Intelligence Designed To Evolve. Explore our connected CRM, ERP and digital workspaces.">
-  <title>Intelligence Designed To Evolve — RadhaBrij Innovations</title>
+  <meta name="theme-color" content="#050507">
+  <meta name="description" content="RadhaBrij Innovations. Software built around your business. Explore our connected CRM, ERP and digital workspaces.">
+  <title>Software built around your business — RadhaBrij Innovations</title>
 
   <!-- Google Fonts: Inter & DM Sans & Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- OnlineWebFonts: BubbledotICG-FinePos -->
-  <link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
-
-  <!-- Font Awesome 6.5.2 -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  >
-
     <!-- JetBrains Mono & Geist -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/core.css">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=obsidian-restored">
+  <style id="site-navigation-styles">
+.site-navigation {
+  --nav-top: max(22px, env(safe-area-inset-top));
+  position: fixed;
+  inset: var(--nav-top) 0 auto;
+  margin-inline: auto;
+  width: min(92%, 1320px);
+  z-index: 60;
+  font-family: var(--font-sans);
+}
+.site-navigation .header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 70px;
+  padding: 0 clamp(14px, 2vw, 28px);
+  background: #11192b;
+  background-image: linear-gradient(110deg,rgba(132,164,240,.16),transparent 44%,rgba(8,12,24,.28));
+  border: 1px solid rgba(145,185,245,.19);
+  border-radius: 21px;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(220,230,255,.05), 0 7px 22px rgba(0,0,0,.19);
+  transition: background-color .24s, backdrop-filter .24s;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-navigation .header { background-color: rgba(12,19,37,.59); }
+}
+.site-navigation .header::before {
+  content: ""; position: absolute; inset: 0 6% auto; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(213,231,255,.40) 24%, rgba(154,183,246,.12) 65%, transparent);
+}
+.site-navigation.scrolled .header { background-color: rgba(8,12,24,.93); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.site-navigation .logo-btn { justify-self: start; display: flex; align-items: center; min-height: 44px; gap: 10px; color: #f8fafc; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.site-navigation .logo-img { display: block; width: 46px; height: auto; flex: none; }
+.site-navigation .logo-btn small { display: block; margin-top: 4px; font-size: 9px; color: #c4d1e8; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.site-navigation .nav-pill { display: flex; flex-flow: row nowrap; align-items: center; gap: 3px; }
+.site-navigation :is(.nav-link,.mobile-nav-link) {
+  display: flex; align-items: center; min-height: 38px; padding: 0 clamp(9px,1.2vw,18px);
+  border-radius: 10px; white-space: nowrap; color: #aebbd4; font-size: 14.5px; font-weight: 500;
+  transition: background-color .18s, color .18s;
+}
+.site-navigation :is(.nav-link,.mobile-nav-link):hover { background: rgba(145,185,245,.07); color: #f8fafc; }
+.site-navigation :is(.nav-link,.mobile-nav-link).active { background: rgba(82,109,222,.17); color: #f8fafc; }
+.site-navigation :is(.nav-link,.mobile-nav-link)::before {
+  content: ""; width: 4px; height: 4px; margin-right: 6px; border-radius: 50%; background: transparent;
+}
+.site-navigation .active::before { background: #b5d9ff; }
+.site-navigation :is(.sign-in-btn,.mobile-sign-in) {
+  position: relative; overflow: hidden; display: inline-flex; justify-self: end; align-items: center;
+  justify-content: center; gap: 10px; padding: 0 17px; height: 42px; border-radius: 12px;
+  background: linear-gradient(110deg,#b5d9ff,#9fbafa 57%,#899def); color: #101b38;
+  box-shadow: inset 0 1px rgba(255,255,255,.4), 0 4px 16px rgba(77,107,184,.17);
+  font-size: 14px; font-weight: 600;
+}
+.site-navigation :is(.sign-in-btn,.mobile-sign-in)::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg,transparent 25%,rgba(255,255,255,.24),transparent 75%);
+  transform: translateX(-110%); transition: transform .24s ease;
+}
+.site-navigation :is(.sign-in-btn,.mobile-sign-in):hover::before { transform: translateX(110%); }
+.site-navigation :is(.sign-in-btn,.mobile-sign-in) span { transition: transform .2s; }
+.site-navigation :is(.sign-in-btn,.mobile-sign-in):hover span { transform: translate(1px,-1px); }
+.site-navigation .mobile-burger, .site-navigation .mobile-menu-overlay[hidden] { display: none; }
+html { scroll-padding-top: 94px; }
+@media (max-width: 840px) {
+  .site-navigation { width: calc(100% - 24px); --nav-top: max(10px, env(safe-area-inset-top)); }
+  .site-navigation .header { height: 56px; display: flex; justify-content: space-between; padding: 0 7px 0 16px; border-radius: 20px; }
+  .site-navigation .nav-pill,.site-navigation .sign-in-btn { display: none; }
+  .site-navigation .mobile-burger { display: grid; align-content: center; justify-items: center; gap: 4px; width: 44px; height: 44px; background: transparent; border: 0; border-radius: 14px; }
+  .site-navigation .burger-bar { width: 18px; height: 2px; background: #c6d2e6; transition: transform .18s, opacity .18s; }
+  .mobile-burger[aria-expanded=true] .burger-bar:first-child { transform: translateY(6px) rotate(45deg); }
+  .mobile-burger[aria-expanded=true] .burger-bar:nth-child(2) { opacity: 0; }
+  .mobile-burger[aria-expanded=true] .burger-bar:last-child { transform: translateY(-6px) rotate(-45deg); }
+  .site-navigation .mobile-menu-overlay { position: fixed; inset: 0; background: rgba(5,5,9,.52); }
+  .site-navigation .mobile-menu-sheet { position: absolute; inset: calc(var(--nav-top) + 62px) 12px auto; max-height: calc(100dvh - var(--nav-top) - 74px); overflow: auto; background: rgba(12,18,35,.96); border: 1px solid rgba(145,185,245,.2); border-radius: 20px; padding: 10px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .site-navigation .mobile-nav-link { min-height: 44px; padding-inline: 14px; }
+  .site-navigation .mobile-sign-in { display: flex; width: 100%; margin-top: 8px; height: 44px; }
+  body.menu-open { overflow: hidden; }
+  html { scroll-padding-top: 78px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-navigation .mobile-menu-overlay { transition: opacity .18s, display .18s allow-discrete; }
+  .site-navigation .mobile-menu-overlay[hidden] { opacity: 0; pointer-events: none; }
+  @starting-style { .site-navigation .mobile-menu-overlay:not([hidden]) { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-navigation *, .site-navigation ::before { transition: none !important; }
+}
+</style>
+  <script src="main.js?v=solutions-1" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="about/about.css?v=inline">
+  <link rel="stylesheet" href="contact/contact.css?v=inline">
+  <script src="assets/site-theme.js"></script>
+  <link rel="stylesheet" href="assets/site-theme.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ==================== 1. TOP-FOLD: FULL-BLEED VIDEO LANDING PAGE ==================== -->
-  <section class="video-hero-viewport" id="home">
-    <!-- Full-viewport WebGL recolored video & atmospheric overlays -->
-    <div class="bg">
-      <canvas class="hero-webgl-canvas" aria-hidden="true"></canvas>
-      <video class="bg-video" autoplay muted loop playsinline crossorigin="anonymous">
-        <source
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4"
-          type="video/mp4"
-        >
-      </video>
-      <div class="bg-recolor-overlay" aria-hidden="true"></div>
-      <div class="hero-bottom-fade" aria-hidden="true"></div>
-    </div>
-
-    <div class="page-hero">
+  <div class="site-navigation">
       <!-- Header -->
       <header class="header">
         <a href="#home" class="logo-btn" aria-label="RadhaBrij Innovations">
-          <img src="assets/logo.webp" alt="" width="52" height="52" class="logo-img">
+          <img src="assets/rb-header.svg" alt="" width="46" height="21" class="logo-img">
+          <span>Radhabrij <small>Innovations</small></span>
         </a>
 
         <nav class="nav-pill" aria-label="Main Navigation">
-          <a href="#home" class="nav-link active">Home</a>
-          <a href="#capabilities" class="nav-link">Capabilities</a>
+          <a href="#home" class="nav-link active" aria-current="location">Home</a>
+          <a href="#capabilities" class="nav-link">Solutions</a>
           <a href="#products" class="nav-link">Products</a>
-          <a href="#explore" class="nav-link">Case Studies</a>
+          <a href="#clients" class="nav-link">Clients</a>
+          <a href="#about" class="nav-link">About</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
 
-        <a href="crm/index.html" class="sign-in-btn">Sign in</a>
+        <div class="site-nav-actions">
+        <button type="button" class="site-theme-toggle" aria-label="Light theme" aria-pressed="false" title="Switch to light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <a href="#contact" class="sign-in-btn">Let’s Talk <span aria-hidden="true">↗</span></a>
 
         <!-- Mobile hamburger toggle -->
         <button
@@ -78,319 +154,276 @@
           <span class="burger-bar"></span>
           <span class="burger-bar"></span>
         </button>
+      </div>
       </header>
 
       <!-- Mobile Navigation Sheet Overlay -->
       <div id="mobile-menu-overlay" class="mobile-menu-overlay" hidden>
         <nav id="mobile-menu" class="mobile-menu-sheet" aria-label="Mobile Navigation">
           <div class="mobile-nav-links">
-            <a href="#home" class="mobile-nav-link active" style="--i: 0">Home</a>
-            <a href="#capabilities" class="mobile-nav-link" style="--i: 1">Capabilities</a>
+            <a href="#home" class="mobile-nav-link active" aria-current="location" style="--i: 0">Home</a>
+            <a href="#capabilities" class="mobile-nav-link" style="--i: 1">Solutions</a>
             <a href="#products" class="mobile-nav-link" style="--i: 2">Products</a>
-            <a href="#explore" class="mobile-nav-link" style="--i: 3">Case Studies</a>
-            <a href="#contact" class="mobile-nav-link" style="--i: 4">Contact</a>
+            <a href="#clients" class="mobile-nav-link" style="--i: 3">Clients</a>
+            <a href="#about" class="mobile-nav-link" style="--i: 4">About</a>
+            <a href="#contact" class="mobile-nav-link" style="--i: 5">Contact</a>
           </div>
-          <a href="crm/index.html" class="mobile-sign-in" style="--i: 4">Sign in</a>
+          <a href="#contact" class="mobile-sign-in" style="--i: 6">Let’s Talk <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
+  </div>
 
+  <!-- ==================== 1. TOP-FOLD: FULL-BLEED VIDEO LANDING PAGE ==================== -->
+  <section class="video-hero-viewport" id="home">
+    <!-- Full-viewport original graded video & atmospheric overlays -->
+    <div class="bg">
+      <svg width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="midnight-grade" color-interpolation-filters="sRGB">
+            <!-- Keep the filmed glyphs and grain in the luminance signal that drives the grade. -->
+            <feGaussianBlur stdDeviation=".85" result="soft"/>
+            <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2=".78" k3=".22"/>
+            <feColorMatrix type="saturate" values="0"/>
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues=".020 .028 .044 .072 .118 .183 .268 .421 .708"/>
+              <feFuncG type="table" tableValues=".020 .030 .054 .090 .153 .226 .334 .501 .785"/>
+              <feFuncB type="table" tableValues=".035 .071 .123 .214 .335 .460 .594 .746 .925"/>
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+      <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4"
+          type="video/mp4"
+        >
+      </video>
+      <div class="bg-recolor-overlay" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </div>
+
+    <div class="page-hero">
+      <div class="nav-space" aria-hidden="true"></div>
       <!-- Hero (center) -->
-      <main class="hero">
-        <!-- Trust row -->
-        <div class="trust-row anim" style="--d: 0.05s">
-          <div class="trust-avatars">
-            <div class="trust-avatar">
-              <span class="trust-avatar-inner">
-                <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
-              </span>
-            </div>
-            <div class="trust-avatar">
-              <span class="trust-avatar-inner">
-                <i class="fa-brands fa-amazon" aria-hidden="true"></i>
-              </span>
-            </div>
-            <div class="trust-avatar">
-              <span class="trust-avatar-inner">
-                <i class="fa-brands fa-google" aria-hidden="true"></i>
-              </span>
-            </div>
-          </div>
-          <div class="trust-pill">
-            <span>Trusted by <strong class="gold-accent">2000+</strong> Enterprises</span>
-          </div>
-        </div>
-
-        <!-- Headline -->
+      <main class="hero" id="main">
+        <!-- Replace the removed template endorsements and metrics only with documented company evidence. -->
+        <p class="hero-eyebrow">ENGINEERING DIGITAL POSSIBILITIES</p>
         <h1 class="headline anim">
-          <span class="headline-line headline-line-1">Intelligence</span>
-          <span class="headline-line headline-line-2">Designed To Evolve</span>
+          <span class="headline-line headline-line-1">Your vision.</span>
+          <span class="headline-line headline-line-2">Our engineering.</span>
         </h1>
 
         <!-- Subhead -->
         <p class="subhead anim" style="--d: 0.28s">
-          Build applications that reason, adapt and collaborate using a modular
-          AI platform designed for production.
+          From custom software and intelligent business systems to exceptional digital experiences. We build technology that moves your business forward.
         </p>
 
         <!-- CTA -->
         <div class="cta-wrap">
-          <a href="#products" class="cta-btn anim" style="--d: 0.4s">Get Started</a>
+          <a href="#contact" class="cta-btn cta-primary">Start a project ↗</a>
+          <a href="#capabilities" class="cta-btn">Explore solutions</a>
         </div>
       </main>
 
-      <!-- Stats footer -->
-      <footer class="stats-footer">
-        <div class="stat-card anim" style="--d: 0.5s" data-target="120" data-suffix="ms" data-decimals="0">
-          <span class="stat-icon" aria-hidden="true">&lt;</span>
-          <div class="stat-body">
-            <span class="stat-value">0ms</span>
-            <span class="stat-label">Inference Time</span>
-          </div>
-        </div>
-
-        <div class="stat-card anim" style="--d: 0.58s" data-target="99.99" data-suffix="%" data-decimals="2">
-          <span class="stat-icon" aria-hidden="true">%</span>
-          <div class="stat-body">
-            <span class="stat-value">0.00%</span>
-            <span class="stat-label">Platform Uptime</span>
-          </div>
-        </div>
-
-        <div class="stat-card anim" style="--d: 0.66s" data-target="24" data-suffix="/7" data-decimals="0">
-          <span class="stat-icon" aria-hidden="true">*</span>
-          <div class="stat-body">
-            <span class="stat-value">0/7</span>
-            <span class="stat-label">Autonomous Runtime</span>
-          </div>
-        </div>
-
-        <div class="stat-card anim" style="--d: 0.74s" data-target="2.4" data-suffix="M" data-decimals="1">
-          <span class="stat-icon" aria-hidden="true">#</span>
-          <div class="stat-body">
-            <span class="stat-value">0.0M</span>
-            <span class="stat-label">Context Windows</span>
-          </div>
-        </div>
-      </footer>
-
-      <!-- Subtle scroll down affordance -->
-      <a href="#products" class="scroll-down-hint" aria-label="Explore RadhaBrij Solutions">
-        <span>Explore RadhaBrij Solutions</span>
+      <ul class="expertise-strip" aria-label="Our expertise">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-3 18"/></svg>Custom Software</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM4 16h6v5H4zm10 0h6v5h-6zM12 8v4m-5 4v-4h10v4"/></svg>CRM &amp; ERP</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8m-9 5v9"/></svg>Digital Products</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18m-15-3h2"/></svg>Web Engineering</li>
+      </ul>
+      <a href="#capabilities" class="scroll-down-hint" aria-label="Explore solutions">
+        <span>Explore solutions</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
       </a>
     </div>
   </section>
 
-  <!-- ==================== 2. CAPABILITIES SECTION (Amber Glow) ==================== -->
-  <section class="capabilities-section" id="capabilities" aria-labelledby="cap-headline">
-    <!-- Top Context Strip -->
-    <div class="cap-strip">
-      <div class="cap-strip-left">
-        <span>01</span>
-        <span class="cap-strip-rule"></span>
-      </div>
-      <div class="cap-strip-center">// Capabilities</div>
-      <div class="cap-strip-right">Full Visibility</div>
-    </div>
-
-    <!-- Headline inside fixed mask -->
-    <div class="cap-headline-wrap">
-      <h2 id="cap-headline" class="cap-headline">
-        <span class="cap-amber">Clarity</span> across every layer
-      </h2>
-    </div>
-
-    <!-- Lede -->
-    <p class="cap-lede">
-      A unified view of your infrastructure. Detect patterns, anticipate issues, and optimize performance before problems arise.
-    </p>
-
-    <!-- Cards Grid -->
-    <div class="cap-grid">
-      <!-- Card 1: Real-Time Signals -->
-      <article class="cap-card">
-        <div class="cap-stage">
-          <svg class="hologram-svg radar-svg" viewBox="0 0 200 170" width="100%" height="100%" aria-hidden="true">
-            <defs>
-              <radialGradient id="amber-core" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFF2A3"/>
-                <stop offset="35%" stop-color="#FFC24A"/>
-                <stop offset="70%" stop-color="#E9931E"/>
-                <stop offset="100%" stop-color="#A85A0C" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="radar-sweep" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FFC24A" stop-opacity="0.38"/>
-                <stop offset="100%" stop-color="#E9931E" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="amber-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <line x1="25" y1="85" x2="175" y2="85" stroke="#E9931E" stroke-opacity="0.25" stroke-dasharray="2 4"/>
-            <line x1="100" y1="12" x2="100" y2="158" stroke="#E9931E" stroke-opacity="0.25" stroke-dasharray="2 4"/>
-            <circle cx="100" cy="85" r="22" fill="none" stroke="#E9931E" stroke-width="1.2" stroke-opacity="0.5"/>
-            <circle cx="100" cy="85" r="44" fill="none" stroke="#FFC24A" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="3 3"/>
-            <circle cx="100" cy="85" r="66" fill="none" stroke="#E9931E" stroke-width="1.2" stroke-opacity="0.35"/>
-            <circle cx="100" cy="85" r="66" fill="none" stroke="#FFC24A" stroke-width="0.75" stroke-opacity="0.2" stroke-dasharray="1 7"/>
-            <path class="radar-beam" d="M 100 85 L 146 38 A 66 66 0 0 0 100 19 Z" fill="url(#radar-sweep)" opacity="0.85"/>
-            <circle cx="100" cy="85" r="16" fill="url(#amber-core)"/>
-            <circle cx="100" cy="85" r="6" fill="#FFF2A3" filter="url(#amber-glow)"/>
-            <g class="radar-blip" transform="translate(146, 38)">
-              <circle cx="0" cy="0" r="3" fill="#FFF2A3" filter="url(#amber-glow)"/>
-              <circle cx="0" cy="0" r="8" fill="none" stroke="#FFC24A" stroke-width="1" opacity="0.6"/>
-            </g>
-            <circle cx="100" cy="85" r="69" fill="none" stroke="#FFC24A" stroke-width="0.5" stroke-opacity="0.15"/>
-          </svg>
-        </div>
-        <div class="cap-body">
-          <h3 class="cap-card-title">Real-Time Signals</h3>
-          <p class="cap-card-desc">Stay ahead with live system data and continuous performance tracking across all nodes.</p>
-        </div>
-      </article>
-
-      <!-- Card 2: Actionable Insights -->
-      <article class="cap-card">
-        <div class="cap-stage">
-          <svg class="hologram-svg chart-svg" viewBox="0 0 200 170" width="100%" height="100%" aria-hidden="true">
-            <defs>
-              <linearGradient id="bar-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FFC24A" stop-opacity="0.85"/>
-                <stop offset="60%" stop-color="#E9931E" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#A85A0C" stop-opacity="0.05"/>
-              </linearGradient>
-              <linearGradient id="bar-top" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#FFF2A3"/>
-                <stop offset="100%" stop-color="#FFC24A"/>
-              </linearGradient>
-              <filter id="amber-glow-chart" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <ellipse cx="100" cy="142" rx="75" ry="16" fill="none" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.2"/>
-            <ellipse cx="100" cy="142" rx="45" ry="9" fill="none" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.15" stroke-dasharray="2 3"/>
-
-            <!-- Overlapping wireframe geodesic spheres -->
-            <g class="sphere-group" transform="translate(132, 75)" filter="url(#amber-glow-chart)">
-              <ellipse cx="0" cy="0" rx="26" ry="26" fill="none" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.3"/>
-              <ellipse cx="0" cy="0" rx="26" ry="11" fill="none" stroke="#FFC24A" stroke-width="0.9" stroke-opacity="0.45"/>
-              <ellipse cx="0" cy="0" rx="11" ry="26" fill="none" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.35"/>
-              <ellipse cx="0" cy="0" rx="26" ry="20" fill="none" stroke="#E9931E" stroke-width="0.6" stroke-opacity="0.2" stroke-dasharray="2 2"/>
-              <g transform="translate(-16, 12)">
-                <ellipse cx="0" cy="0" rx="19" ry="19" fill="none" stroke="#FFC24A" stroke-width="1" stroke-opacity="0.5"/>
-                <ellipse cx="0" cy="0" rx="19" ry="8" fill="none" stroke="#FFF2A3" stroke-width="1.1" stroke-opacity="0.65"/>
-                <ellipse cx="0" cy="0" rx="8" ry="19" fill="none" stroke="#E9931E" stroke-width="0.9" stroke-opacity="0.45"/>
-                <circle cx="8" cy="-5" r="2" fill="#FFF2A3"/>
-              </g>
-            </g>
-
-            <!-- Three glowing bar-chart cylinders -->
-            <g class="bars-group" filter="url(#amber-glow-chart)">
-              <g transform="translate(42, 95)">
-                <rect x="-8" y="0" width="16" height="42" fill="url(#bar-grad)" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.6"/>
-                <ellipse cx="0" cy="0" rx="8" ry="3.5" fill="url(#bar-top)" stroke="#FFF2A3" stroke-width="0.9"/>
-                <ellipse cx="0" cy="42" rx="8" ry="3.5" fill="none" stroke="#A85A0C" stroke-width="0.8"/>
-              </g>
-              <g transform="translate(64, 72)">
-                <rect x="-8" y="0" width="16" height="65" fill="url(#bar-grad)" stroke="#FFC24A" stroke-width="0.9" stroke-opacity="0.7"/>
-                <ellipse cx="0" cy="0" rx="8" ry="3.5" fill="url(#bar-top)" stroke="#FFF2A3" stroke-width="1"/>
-                <ellipse cx="0" cy="65" rx="8" ry="3.5" fill="none" stroke="#A85A0C" stroke-width="0.8"/>
-              </g>
-              <g transform="translate(86, 52)">
-                <rect x="-8" y="0" width="16" height="85" fill="url(#bar-grad)" stroke="#FFC24A" stroke-width="1" stroke-opacity="0.85"/>
-                <ellipse cx="0" cy="0" rx="8" ry="3.5" fill="#FFF2A3" stroke="#FFF2A3" stroke-width="1.2"/>
-                <ellipse cx="0" cy="85" rx="8" ry="3.5" fill="none" stroke="#A85A0C" stroke-width="0.8"/>
-              </g>
-            </g>
-
-            <!-- Three short dashes above chart -->
-            <g class="chart-dashes" transform="translate(86, 30)">
-              <line x1="-18" y1="0" x2="-8" y2="0" stroke="#FFF2A3" stroke-width="2" stroke-linecap="round"/>
-              <line x1="-3" y1="0" x2="7" y2="0" stroke="#FFC24A" stroke-width="2" stroke-linecap="round"/>
-              <line x1="12" y1="0" x2="22" y2="0" stroke="#E9931E" stroke-width="2" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
-        <div class="cap-body">
-          <h3 class="cap-card-title">Actionable Insights</h3>
-          <p class="cap-card-desc">Turn complex data into clear decisions with instant, intelligent analysis.</p>
-        </div>
-      </article>
-
-      <!-- Card 3: Automated Reporting -->
-      <article class="cap-card">
-        <div class="cap-stage">
-          <svg class="hologram-svg report-svg" viewBox="0 0 200 170" width="100%" height="100%" aria-hidden="true">
-            <defs>
-              <linearGradient id="sheet-grad-3" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFC24A" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#A85A0C" stop-opacity="0.04"/>
-              </linearGradient>
-              <linearGradient id="sheet-grad-2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFC24A" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#E9931E" stop-opacity="0.08"/>
-              </linearGradient>
-              <linearGradient id="sheet-grad-1" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FFF2A3" stop-opacity="0.48"/>
-                <stop offset="100%" stop-color="#FFC24A" stop-opacity="0.16"/>
-              </linearGradient>
-              <filter id="amber-glow-report" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <ellipse cx="100" cy="144" rx="70" ry="14" fill="none" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.2"/>
-
-            <!-- Sheet 3 (Bottom) -->
-            <polygon points="100,68 152,94 100,120 48,94" fill="url(#sheet-grad-3)" stroke="#E9931E" stroke-width="0.8" stroke-opacity="0.45"/>
-
-            <!-- Sheet 2 (Middle) -->
-            <polygon points="100,53 152,79 100,105 48,79" fill="url(#sheet-grad-2)" stroke="#FFC24A" stroke-width="1" stroke-opacity="0.6"/>
-
-            <!-- Sheet 1 (Top, glowing and floating) -->
-            <g class="top-sheet" filter="url(#amber-glow-report)">
-              <polygon points="100,38 152,64 100,90 48,64" fill="url(#sheet-grad-1)" stroke="#FFF2A3" stroke-width="1.2" stroke-opacity="0.88"/>
-              <line x1="72" y1="56" x2="98" y2="44" stroke="#FFF2A3" stroke-width="2" stroke-linecap="round" stroke-opacity="0.9"/>
-              <line x1="68" y1="64" x2="114" y2="42" stroke="#FFC24A" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.75"/>
-              <line x1="76" y1="72" x2="122" y2="50" stroke="#FFC24A" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.75"/>
-              <line x1="84" y1="80" x2="130" y2="58" stroke="#E9931E" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.6"/>
-              <circle cx="132" cy="74" r="3.5" fill="#FFF2A3"/>
-              <circle cx="132" cy="74" r="7" fill="none" stroke="#FFC24A" stroke-width="1" opacity="0.6"/>
-            </g>
-          </svg>
-        </div>
-        <div class="cap-body">
-          <h3 class="cap-card-title">Automated Reporting</h3>
-          <p class="cap-card-desc">Generate structured reports that reveal system health at a glance.</p>
-        </div>
-      </article>
+  <!-- ==================== 2. CAPABILITIES SECTION ==================== -->
+  <section class="solutions-showcase" id="capabilities" aria-labelledby="solutions-title">
+    <p class="solution-label">ENGINEERED FOR YOUR BUSINESS</p>
+    <h2 id="solutions-title">Powerful software.<br><span>Limitless possibilities.</span></h2>
+    <p class="solution-intro">From ambitious ideas to everyday operations, we build technology that works the way your business does.</p>
+    <div class="solution-grid" id="products">
+    <article class="solution-panel" style="--delay:160ms">
+      <p class="solution-label">01 / BUILD</p>
+      <svg class="solution-art" viewBox="0 0 260 166" aria-hidden="true"><defs><linearGradient id="build-glass" x2=".85" y2="1"><stop stop-color="#628bc6"/><stop offset=".42" stop-color="#344f83"/><stop offset="1" stop-color="#192a49"/></linearGradient></defs><g transform="rotate(-5 110 80)"><rect x="35" y="30" width="160" height="104" rx="9" fill="url(#build-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="49" y="46" font-size="8" fill="#dbeaff" font-family="monospace">workspace.ts</text><path class="" d="M36 54h158" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="code-trace"><path class="" d="M53 68h39m8 0h23m-64 12h22m8 0h40m-71 13h37m8 0h14m-64 13h22" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="app-preview"><rect x="145" y="79" width="76" height="63" rx="8" fill="url(#build-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="156" y="93" font-size="8" fill="#dbeaff" font-family="monospace">PREVIEW</text><rect x="156" y="101" width="16" height="27" rx="3" fill="#233c67" stroke="#9ebff1" stroke-opacity=".55"/><path class="" d="M178 105h30m-30 8h19m-19 8h24" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="200" y="62" font-size="17" fill="#dbeaff" font-family="monospace">&lt;/&gt;</text></svg>
+      <h3>Custom Software</h3><p>Built around your business. Designed to scale with your ambitions.</p>
+      <details><summary>Capabilities</summary><p>Custom applications · Web development · Business automation</p></details>
+      <a href="#about">Explore solutions <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="solution-panel" style="--delay:290ms">
+      <p class="solution-label">02 / CONNECT</p>
+      <svg class="solution-art" viewBox="0 0 260 166" aria-hidden="true"><defs><linearGradient id="crm-glass" x2=".85" y2="1"><stop stop-color="#628bc6"/><stop offset=".42" stop-color="#344f83"/><stop offset="1" stop-color="#192a49"/></linearGradient></defs><rect x="27" y="31" width="206" height="109" rx="9" fill="url(#crm-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="40" y="48" font-size="8" fill="#dbeaff" font-family="monospace">Sales pipeline</text><path class="" d="M41 55h177" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="71" font-size="8" fill="#dbeaff" font-family="monospace">LEADS</text><rect x="40" y="79" width="52" height="41" rx="4" fill="#243d65" stroke="#9ebff1" stroke-opacity=".55"/><text x="102" y="71" font-size="8" fill="#dbeaff" font-family="monospace">ACTIVE</text><rect x="102" y="79" width="52" height="41" rx="4" fill="#243d65" stroke="#9ebff1" stroke-opacity=".55"/><text x="164" y="71" font-size="8" fill="#dbeaff" font-family="monospace">WON</text><rect x="164" y="79" width="52" height="41" rx="4" fill="#243d65" stroke="#9ebff1" stroke-opacity=".55"/><g class="lead-tile"><rect x="47" y="85" width="42" height="26" rx="4" fill="#496aa2" stroke="#9ebff1" stroke-opacity=".55"/><circle cx="56" cy="95" r="3" fill="#b7daff"/><path class="" d="M64 94h15m-26 8h20" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path class="" d="M109 112l10-8 7 2 16-15" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="189" cy="95" r="5" fill="#b7daff"/><path class="" d="M178 108q11-10 22 0" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>CRM Solutions</h3><p>Stronger relationships. Smarter sales. Every customer, connected.</p>
+      <details><summary>Capabilities</summary><p>Lead management · Sales pipelines · Customer engagement</p></details>
+      <a href="crm/index.html">Explore CRM <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="solution-panel" style="--delay:420ms">
+      <p class="solution-label">03 / UNIFY</p>
+      <svg class="solution-art" viewBox="0 0 260 166" aria-hidden="true"><defs><linearGradient id="erp-glass" x2=".85" y2="1"><stop stop-color="#628bc6"/><stop offset=".42" stop-color="#344f83"/><stop offset="1" stop-color="#192a49"/></linearGradient></defs><path class="sync-path" d="M130 87 L66 46" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="33" width="63" height="25" rx="5" fill="url(#erp-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="42" y="50" font-size="9" fill="#dbeaff" font-family="monospace">Billing</text><path class="sync-path" d="M130 87 L199 46" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="167" y="33" width="63" height="25" rx="5" fill="url(#erp-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="175" y="50" font-size="9" fill="#dbeaff" font-family="monospace">Stock</text><path class="sync-path" d="M130 87 L66 125" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="112" width="63" height="25" rx="5" fill="url(#erp-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="42" y="129" font-size="9" fill="#dbeaff" font-family="monospace">Batches</text><path class="sync-path" d="M130 87 L199 125" fill="none" stroke="#abcfff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="167" y="112" width="63" height="25" rx="5" fill="url(#erp-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="175" y="129" font-size="9" fill="#dbeaff" font-family="monospace">Delivery</text><rect x="105" y="66" width="52" height="39" rx="10" fill="url(#erp-glass)" stroke="#9ebff1" stroke-opacity=".55"/><text x="115" y="91" font-size="16" fill="#dbeaff" font-family="monospace">ERP</text></svg>
+      <h3>RadhaBrij ERP & POS</h3><p>Unified billing, inventory, manufacturing batches and verified OTP deliveries.</p>
+      <details><summary>Capabilities</summary><p>POS billing · GST compliance · Roll tracking · OTP dispatch</p></details>
+      <a href="erp/index.html">Explore ERP <span aria-hidden="true">↗</span></a>
+    </article>
     </div>
   </section>
 
   <!-- ==================== 3. RADHABRIJ INNOVATIONS SOLUTIONS ==================== -->
   <div class="radhabrij-content-wrapper">
-    <dialog id="services-menu" class="services-menu" aria-labelledby="services-heading"><aside class="services-sidebar"><div class="services-head"><a class="brand company-brand" href="#main" data-menu-home aria-label="RadhaBrij Innovations home"><svg class="company-logo-full" viewBox="140 80 1000 490" role="img" aria-label="RadhaBrij Innovations. Built by the Next Generation of Innovators."><defs><linearGradient id="drawer-logo-navy" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#00132f"/><stop offset=".55" stop-color="#052657"/><stop offset="1" stop-color="#0088ff"/></linearGradient><linearGradient id="drawer-logo-blue"><stop stop-color="#0037bf"/><stop offset=".5" stop-color="#008cff"/><stop offset="1" stop-color="#0072e7"/></linearGradient><linearGradient id="drawer-logo-silver"><stop stop-color="#777"/><stop offset="1" stop-color="#f5f5f5"/></linearGradient></defs><path fill="url(#drawer-logo-navy)" d="M409 96H596C648 96 689 120 682 165L678 178L627 199L582 233H501L445 322H378L469 190H583C607 190 621 181 623 168C625 153 612 146 590 146H454Z"/><path fill="url(#drawer-logo-navy)" d="M653 96H818C862 96 889 119 883 155C881 172 875 184 865 194C891 204 905 224 899 255C893 296 867 320 831 320H784L826 263C840 245 825 240 808 240H662L728 193H800C819 193 827 184 830 171C834 153 822 145 806 145H699C688 123 674 107 653 96Z"/><path fill="url(#drawer-logo-navy)" d="M576 279L622 246L697 320H617Z"/><path fill="url(#drawer-logo-silver)" d="M663 270H822L784 320H708Z"/><path fill="url(#drawer-logo-blue)" d="M457 322C547 230 654 177 791 162C691 198 603 247 535 322Z"/><text x="640" y="430" text-anchor="middle" textLength="970" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Arial,sans-serif" font-size="110" font-weight="800" fill="#031532">RADHABRIJ</text><path d="M162 473H278M1003 473H1118" stroke="#0077de" stroke-width="6"/><text x="640" y="489" text-anchor="middle" textLength="680" lengthAdjust="spacing" font-family="Manrope,Arial,sans-serif" font-size="46" font-weight="500" fill="#606361">INNOVATIONS</text><text x="640" y="542" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="38" font-style="italic" fill="#071733">Built by the Next Generation of <tspan fill="#007de9" font-weight="700">Innovators.</tspan></text></svg></a><button type="button" class="menu-close" data-menu-close aria-label="Close navigation">×</button></div><p class="eyebrow" id="services-heading">EXPLORE OUR SOLUTIONS</p><nav class="services-links" aria-label="Products and services"><a class="service-link" href="crm/index.html"><span class="service-glyph" aria-hidden="true">▦</span><span>CRM <small>(Real Estate)</small></span><span class="service-demo-tag">DEMO</span></a><a class="service-link" href="erp/index.html"><span class="service-glyph" aria-hidden="true">◇</span><span>ERP <small>(Architecture)</small></span><span class="service-demo-tag">DEMO</span></a><button class="service-link" data-service="automation" aria-pressed="false"><span class="service-glyph" aria-hidden="true">✳</span><span>Automation Software</span></button><button class="service-link" data-service="website" aria-pressed="false"><span class="service-glyph" aria-hidden="true">▤</span><span>Website Designing</span></button></nav><section class="service-detail" aria-live="polite" aria-labelledby="service-detail-heading"><span class="eyebrow" id="service-detail-label">LET'S BUILD SOMETHING USEFUL</span><h2 id="service-detail-heading">Your business.<br>A more connected future.</h2><p id="service-detail-copy">Explore the CRM and ERP demos, or choose a service to start a conversation about your requirements.</p><a class="button dark" id="service-detail-contact" href="mailto:radhabrijinnovations@gmail.com?subject=RadhaBrij%20Innovations%20enquiry">Discuss your requirements</a></section><div class="services-footer"><a href="tel:+917763852992">7763852992</a><a href="mailto:radhabrijinnovations@gmail.com">radhabrijinnovations@gmail.com</a></div></aside></dialog>
 
     <div class="page">
-      <header class="topbar"><div class="topbar-start"><button type="button" class="menu-toggle" data-menu-toggle aria-label="Open products and services menu" aria-expanded="false" aria-controls="services-menu"><span></span><span></span><span></span></button><a class="mobile-brand company-brand" href="#main" aria-label="RadhaBrij Innovations home"><span class="company-logo-compact"><svg viewBox="370 88 540 245" aria-hidden="true" focusable="false"><defs><linearGradient id="header-logo-navy" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#00132f"/><stop offset=".55" stop-color="#052657"/><stop offset="1" stop-color="#0088ff"/></linearGradient><linearGradient id="header-logo-blue"><stop stop-color="#0037bf"/><stop offset=".5" stop-color="#008cff"/><stop offset="1" stop-color="#0072e7"/></linearGradient><linearGradient id="header-logo-silver"><stop stop-color="#777"/><stop offset="1" stop-color="#f5f5f5"/></linearGradient></defs><path fill="url(#header-logo-navy)" d="M409 96H596C648 96 689 120 682 165L678 178L627 199L582 233H501L445 322H378L469 190H583C607 190 621 181 623 168C625 153 612 146 590 146H454Z"/><path fill="url(#header-logo-navy)" d="M653 96H818C862 96 889 119 883 155C881 172 875 184 865 194C891 204 905 224 899 255C893 296 867 320 831 320H784L826 263C840 245 825 240 808 240H662L728 193H800C819 193 827 184 830 171C834 153 822 145 806 145H699C688 123 674 107 653 96Z"/><path fill="url(#header-logo-navy)" d="M576 279L622 246L697 320H617Z"/><path fill="url(#header-logo-silver)" d="M663 270H822L784 320H708Z"/><path fill="url(#header-logo-blue)" d="M457 322C547 230 654 177 791 162C691 198 603 247 535 322Z"/></svg><span class="company-logo-wordmark">RADHABRIJ<small>INNOVATIONS</small></span></span></a></div><div class="topbar-actions"><a class="header-contact" href="#contact">Contact us</a></div></header>
-      <main id="main"><section class="welcome"><div><p class="eyebrow">THE RADHABRIJ WORKSPACE</p><h1 id="welcome-heading">A better way<br>to <span>work, together.</span></h1><p id="welcome-copy">Welcome to RadhaBrij Innovations. Discover a connected workspace that turns everyday follow-ups into meaningful progress.</p></div><div class="welcome-note"><span class="handdrawn-star" aria-hidden="true">✳</span><p>Built around people.<br><strong>Designed for progress.</strong></p></div></section>
-<section class="workspace-grid" id="products" aria-labelledby="product-heading"><article class="product-card"><div class="product-topline"><span class="product-kicker">MEET OUR FLAGSHIP PRODUCT</span><span class="product-badge">INTERACTIVE DEMO</span></div><div class="product-title"><span class="product-logo" aria-hidden="true">R</span><div><h2 id="product-heading">RadhaBrij CRM</h2><p>Real estate. Better connected.</p></div></div><p class="product-description">Every enquiry, conversation and next step.<br>One workspace for your entire real estate team.</p><div class="product-visual" aria-label="Illustrative CRM workflow"><div class="visual-grid" aria-hidden="true"></div><div class="visual-line line-a"></div><div class="visual-line line-b"></div><div class="portal-node"><span>99</span><div>New enquiry<small>99acres · sample lead</small></div><span class="node-check">✓</span></div><div class="lead-node"><div class="lead-node-top"><span class="avatar">RM</span><div><strong>Rohan Mehta</strong><small>Looking for a 2 BHK</small></div><span class="lead-status">New lead</span></div><div class="lead-node-bottom"><span>Assigned to Priya</span><span class="mini-avatar">PS</span></div></div><div class="followup-node"><span class="calendar-icon" aria-hidden="true">▦</span><div>Next conversation<small>A follow-up, right on time.</small></div></div><span class="visual-caption">A connected journey, from the first enquiry.</span></div><div class="product-card-bottom"><a class="button cream" href="crm/index.html">Explore CRM <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m10 8 5 4-5 4Z"/></svg></a><span>Try it freely.<br>No sign-in needed.</span></div></article>
-<aside class="preview-card" aria-labelledby="preview-heading"><div class="panel-heading"><span class="eyebrow">FIND YOUR PERSPECTIVE</span><span class="preview-symbol" aria-hidden="true">◉</span></div><h2 id="preview-heading">Your role. Your view.</h2><p>See what a more connected day could look like.</p><div class="role-switch" role="group" aria-label="Choose your role"><button data-role="owner" aria-pressed="true">Business owner</button><button data-role="sales" aria-pressed="false">Sales team</button></div><div class="role-preview" aria-live="polite"><div class="preview-person"><span class="preview-avatar" id="role-avatar">RB</span><div><strong id="role-name">The bigger picture</strong><span id="role-subtitle">Your team, working in sync.</span></div></div><div class="preview-steps" id="role-steps"></div><div class="preview-outcome"><span aria-hidden="true">✦</span><p id="role-outcome"></p></div></div><a class="preview-link" href="crm/index.html">Step inside the live workspace</a><span class="preview-footnote">Illustrative workflow · explore both views in the demo</span></aside></section>
-<section class="product-card erp-card" aria-labelledby="erp-heading"><div class="product-topline"><span class="product-kicker">ARCHITECTURE PRACTICE WORKSPACE</span><span class="product-badge">INTERACTIVE DEMO</span></div><div class="product-title"><span class="product-logo" aria-hidden="true">A</span><h2 id="erp-heading">Architrack ERP</h2></div><p class="product-description">Allocate people, track drawings and project time, and document site visits from one workspace.</p><div class="product-card-bottom"><a class="button cream" href="erp/index.html">Explore ERP →</a></div></section><section class="explore-section" id="explore" aria-labelledby="explore-heading"><div class="section-heading"><div><p class="eyebrow">START WITH WHAT MATTERS</p><h2 id="explore-heading">Where could your day flow better?</h2></div><p>Pick a focus. Explore the possibilities.</p></div><div class="focus-tabs" role="tablist" aria-label="Explore CRM capabilities"><button id="tab-leads" role="tab" aria-selected="true" aria-controls="focus-panel" data-focus="leads">Lead management</button><button id="tab-conversations" role="tab" aria-selected="false" aria-controls="focus-panel" data-focus="conversations" tabindex="-1">Conversations</button><button id="tab-visibility" role="tab" aria-selected="false" aria-controls="focus-panel" data-focus="visibility" tabindex="-1">Team visibility</button></div><div class="focus-panel" id="focus-panel" role="tabpanel" aria-labelledby="tab-leads" tabindex="0"><div class="focus-copy"><span class="focus-label" id="focus-label"></span><h3 id="focus-title"></h3><p id="focus-description"></p><a href="crm/index.html" class="focus-cta">Explore this in CRM</a></div><div class="focus-flow" id="focus-flow" aria-label="Workflow"></div></div></section>
-<section class="connect-card" id="contact" aria-labelledby="connect-heading"><div><p class="eyebrow">A CONVERSATION IS A GOOD START</p><h2 id="connect-heading">What's next for your team?</h2><p>Tell us how you work. Let's explore how we can help.</p></div><div class="connect-actions"><a class="button dark" href="mailto:radhabrijinnovations@gmail.com?subject=Let%27s%20talk%20about%20RadhaBrij">Let's talk</a><a class="connect-phone" href="tel:+917763852992">Call 7763852992</a></div></section><footer><a class="company-brand footer-company-brand" href="#main" aria-label="RadhaBrij Innovations home"><svg class="company-logo-full" viewBox="140 80 1000 490" role="img" aria-label="RadhaBrij Innovations. Built by the Next Generation of Innovators."><defs><linearGradient id="footer-logo-navy" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#00132f"/><stop offset=".55" stop-color="#052657"/><stop offset="1" stop-color="#0088ff"/></linearGradient><linearGradient id="footer-logo-blue"><stop stop-color="#0037bf"/><stop offset=".5" stop-color="#008cff"/><stop offset="1" stop-color="#0072e7"/></linearGradient><linearGradient id="footer-logo-silver"><stop stop-color="#777"/><stop offset="1" stop-color="#f5f5f5"/></linearGradient></defs><path fill="url(#footer-logo-navy)" d="M409 96H596C648 96 689 120 682 165L678 178L627 199L582 233H501L445 322H378L469 190H583C607 190 621 181 623 168C625 153 612 146 590 146H454Z"/><path fill="url(#footer-logo-navy)" d="M653 96H818C862 96 889 119 883 155C881 172 875 184 865 194C891 204 905 224 899 255C893 296 867 320 831 320H784L826 263C840 245 825 240 808 240H662L728 193H800C819 193 827 184 830 171C834 153 822 145 806 145H699C688 123 674 107 653 96Z"/><path fill="url(#footer-logo-navy)" d="M576 279L622 246L697 320H617Z"/><path fill="url(#footer-logo-silver)" d="M663 270H822L784 320H708Z"/><path fill="url(#footer-logo-blue)" d="M457 322C547 230 654 177 791 162C691 198 603 247 535 322Z"/><text x="640" y="430" text-anchor="middle" textLength="970" lengthAdjust="spacingAndGlyphs" font-family="Manrope,Arial,sans-serif" font-size="110" font-weight="800" fill="#031532">RADHABRIJ</text><path d="M162 473H278M1003 473H1118" stroke="#0077de" stroke-width="6"/><text x="640" y="489" text-anchor="middle" textLength="680" lengthAdjust="spacing" font-family="Manrope,Arial,sans-serif" font-size="46" font-weight="500" fill="#606361">INNOVATIONS</text><text x="640" y="542" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="38" font-style="italic" fill="#071733">Built by the Next Generation of <tspan fill="#007de9" font-weight="700">Innovators.</tspan></text></svg></a><span>Thoughtful products. Connected experiences.</span><a href="mailto:radhabrijinnovations@gmail.com">radhabrijinnovations@gmail.com</a></footer></main>
+<section class="clients-section" id="clients" aria-label="Our Clients">
+  <div class="clients-strip-glow" aria-hidden="true"></div>
+  <div class="clients-container">
+    <p class="clients-strip-heading">Used by companies and people working at</p>
+    
+    <div class="clients-strip" role="list">
+      <!-- Client 1: Godawari Flour Mill -->
+      <div class="client-strip-item client-gfm" role="listitem">
+        <img 
+          src="assets/clients/godawari-flour-mill.png" 
+          alt="Godawari Flour Mill" 
+          class="client-strip-emblem"
+          loading="lazy"
+        >
+        <div class="client-lockup-text">
+          <span class="lockup-title">GODAWARI</span>
+          <span class="lockup-sub">FLOUR MILL</span>
+        </div>
+      </div>
+
+      <!-- Client 2: RadhaBrij -->
+      <div class="client-strip-item client-radhabrij" role="listitem">
+        <img 
+          src="assets/clients/radhabrij-transparent.png" 
+          alt="RadhaBrij" 
+          class="client-strip-logo logo-radhabrij"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- Client 3: Iyve Dezine & Planners -->
+      <div class="client-strip-item client-iyve" role="listitem">
+        <img 
+          src="assets/clients/iyve-dezine-transparent.png" 
+          alt="Iyve Dezine & Planners" 
+          class="client-strip-logo logo-iyve"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
     </div>
 
-    <dialog id="personalize-dialog" aria-labelledby="personalize-heading"><form id="personalize-form"><button type="button" class="dialog-close" data-close aria-label="Close personalization">×</button><p class="eyebrow">YOUR OWN LITTLE CORNER</p><h2 id="personalize-heading">Make yourself at home.</h2><p>A name and a perspective. That's all we need to tailor this preview.</p><label for="visitor-name">What should we call you?</label><input id="visitor-name" name="name" maxlength="40" autocomplete="given-name" placeholder="Your first name"><label for="visitor-role">I'm exploring as a</label><select id="visitor-role" name="role"><option value="owner">Business owner</option><option value="sales">Sales team member</option></select><button type="submit" class="button dark">Personalize my workspace</button><small>Just for this visit. Nothing is saved when you reload.</small></form></dialog>
   </div>
+<section id="about" aria-labelledby="founders-heading">
+<div class="page-container">
+    
+    <header class="about-intro">
+      <div>
+        <p class="about-label">About Radhabrij Innovations</p>
+        <h2 class="founders-title" id="founders-heading">What happens after the first enquiry?</h2>
+      </div>
+      <div class="about-story">
+        <p>Someone calls back. Someone checks the stock. Someone sends the bill. A lot of people can be part of one simple sale.</p>
+        <p>We build software that helps those people work together. Our CRM keeps track of conversations, our ERP connects stock and billing, and we build custom tools for the parts of your business that work differently.</p>
+      </div>
+    </header>
+
+    <h3 class="about-team-title">Meet the founders</h3>
+    <!-- 4-Column Founders Showcase Grid -->
+    <section class="founders-grid" aria-label="RadhaBrij Innovations Founders">
+      
+      <!-- Founder 1: Jai Goel -->
+      <article class="founder-card" data-founder="jai">
+        <div class="founder-photo-wrap">
+          <img src="assets/founders/jai-goel.jpg" alt="Jai Goel — Co-Founder, RadhaBrij Innovations" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <div class="founder-name-row">
+            <h4 class="founder-name">Jai Goel</h4>
+          </div>
+          <span class="founder-kicker">CO-FOUNDER</span>
+          <div class="founder-bio"><p>Jai decides what we build next and how each product fits into the bigger picture.</p></div>
+        </div>
+      </article>
+
+      <!-- Founder 2: Anmol Dadhich -->
+      <article class="founder-card" data-founder="anmol">
+        <div class="founder-photo-wrap">
+          <img src="assets/founders/anmol-dadhich.jpg" alt="Anmol Dadhich — Co-Founder, RadhaBrij Innovations" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <div class="founder-name-row">
+            <h4 class="founder-name">Anmol Dadhich</h4>
+          </div>
+          <span class="founder-kicker">CO-FOUNDER</span>
+          <div class="founder-bio"><p>Anmol builds the systems behind our products and connects the data that teams share.</p></div>
+        </div>
+      </article>
+
+      <!-- Founder 3: Rahul Kumar -->
+      <article class="founder-card" data-founder="rahul">
+        <div class="founder-photo-wrap">
+          <img src="assets/founders/rahul-kumar.jpg" alt="Rahul Kumar — Co-Founder, RadhaBrij Innovations" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <div class="founder-name-row">
+            <h4 class="founder-name">Rahul Kumar</h4>
+          </div>
+          <span class="founder-kicker">CO-FOUNDER</span>
+          <div class="founder-bio"><p>Rahul designs the screens people use, from the first menu they open to the last button they press.</p></div>
+        </div>
+      </article>
+
+      <!-- Founder 4: Sushant Kumar -->
+      <article class="founder-card" data-founder="sushant">
+        <div class="founder-photo-wrap">
+          <img src="assets/founders/sushant-kumar.png" alt="Sushant Kumar — Co-Founder, RadhaBrij Innovations" loading="lazy">
+        </div>
+        <div class="founder-info">
+          <div class="founder-name-row">
+            <h4 class="founder-name">Sushant Kumar</h4>
+          </div>
+          <span class="founder-kicker">CO-FOUNDER</span>
+          <div class="founder-bio"><p>Sushant works with customers and partners to bring our software into their businesses.</p></div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Mission Manifesto Section -->
+    <section class="manifesto-section">
+      <div class="manifesto-content">
+        <h3 class="manifesto-quote">Follow a sale through our software.</h3>
+        <p class="manifesto-desc">Open the CRM to see how a team handles a new enquiry. Then try the ERP to see how a shop checks stock and creates a bill.</p>
+      </div>
+
+      <div class="manifesto-actions">
+        <a href="erp/index.html" class="manifesto-btn-primary">Explore RadhaBrij ERP ↗</a>
+        <a href="crm/index.html" class="manifesto-btn-secondary">Explore RadhaBrij CRM ↗</a>
+      </div>
+    </section>
+
+  </div>
+
+</section>
+<section id="contact" aria-labelledby="contact-heading">
+<div class="contact-layout">
+<div class="contact-intro"><h2 id="contact-heading">Get in touch.</h2><p>Tell us what you’re building and what you’d like to see in a demo.</p><div class="email"><small>Email</small><a href="mailto:radhabrijinnovations@gmail.com">radhabrijinnovations@gmail.com</a></div>
+<div class="email"><small>Phone</small><a href="tel:+919344008324">9344008324</a></div></div>
+<form action="https://formsubmit.co/radhabrijinnovations@gmail.com" method="post">
+<input type="hidden" name="_subject" value="New project enquiry · Radhabrij Innovations">
+<input type="hidden" name="_template" value="table">
+<label>Full name <em>*</em><input name="Full name" autocomplete="name" placeholder="Your full name" required maxlength="150"></label>
+<label>Work email <em>*</em><input type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></label>
+<label class="wide">Company <em>*</em><input name="Company" autocomplete="organization" placeholder="Your company" required maxlength="200"></label>
+<label class="wide">Message <em>*</em><textarea name="Message" rows="6" placeholder="What are you working on, or hoping to learn?" required maxlength="5000"></textarea></label>
+<button type="submit">Send message <span aria-hidden="true">↗</span></button>
+</form>
+</div>
+</section>
 </body>
 </html>

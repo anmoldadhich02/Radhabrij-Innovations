@@ -17,3 +17,7 @@ before-*.html
 demo-build/generated/
 
 dist/
+
+# Local temporary screenshots & backups
+screenshot_*.png
+erp_backup_architrack/

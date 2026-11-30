@@ -3,7 +3,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = {"index.html", "styles.css", "main.js", "assets", "fonts", "app.js", "radhabrij-logo.svg", "crm", "erp"}
+PUBLIC = {"index.html", "styles.css", "main.js", "assets", "fonts", "app.js", "radhabrij-logo.svg", "crm", "erp", "about"}
 
 class Preview(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
