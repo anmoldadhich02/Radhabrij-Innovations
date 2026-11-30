@@ -9,10 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist:wght@100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="demo.css?v=crm-1">
-  <link rel="stylesheet" href="crm-phone.css?v=crm-1">
-  <script src="audio.js?v=crm-1"></script>
-  <script defer src="crm-app.js?v=crm-1"></script>
-  <script defer src="shell.js?v=crm-1"></script>
+  <script defer src="shell.js?v=crm-reference"></script>
   <script src="../assets/site-theme.js"></script>
   <link rel="stylesheet" href="../assets/site-theme.css">
 </head>
@@ -146,111 +143,8 @@
           <div class="crm-device-bezel">
             <!-- Display Screen Container -->
             <div class="crm-device-screen">
-              <!-- Authentic Dynamic Island -->
-              <div class="crm-dynamic-island" aria-hidden="true">
-                <div class="island-sensor"></div>
-                <div class="island-camera"></div>
-              </div>
-
-              <!-- Optical Surface Glare -->
-              <div class="crm-screen-glare" aria-hidden="true"></div>
-
-              <!-- Internal Full-Height Application Host -->
               <div class="crm-phone-host">
-                <!-- Admin Phone Handset -->
-                <div class="phone" id="admin-phone">
-                  <div class="phone-screen">
-                    <div class="statusbar">
-                      <span>9:41</span>
-                      <span class="camera"></span>
-                      <span class="status-icons" aria-label="Full signal, Wi-Fi connected, battery full">
-                        <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="9" width="3" height="4" rx="1"/><rect x="6" y="6" width="3" height="7" rx="1"/><rect x="11" y="3" width="3" height="10" rx="1"/><rect x="16" y="0" width="3" height="13" rx="1"/></svg>
-                        <svg viewBox="0 0 20 15" aria-hidden="true"><path d="M0 4C5-1 15-1 20 4l-2 2C13 2 7 2 2 6Zm4 4c3-3 9-3 12 0l-2 2c-2-2-6-2-8 0Zm4 4a3 3 0 0 1 4 0l-2 3Z"/></svg>
-                        <svg class="status-battery" viewBox="0 0 27 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3"/><path d="M25 5v4"/><rect x="3" y="3" width="18" height="8" rx="1" fill="currentColor" stroke="none"/></svg>
-                      </span>
-                    </div>
-
-                    <nav class="workspace-switch" aria-label="Switch workspace">
-                      <div class="workspace-segments">
-                        <button data-workspace="admin" aria-pressed="true">Admin</button>
-                        <button data-workspace="agent" aria-pressed="false">Employee</button>
-                      </div>
-                      <span class="workspace-hint">Switch view</span>
-                    </nav>
-
-                    <header class="app-header">
-                      <button data-action="back" aria-label="Go back" class="back">‹</button>
-                      <strong id="admin-title">Home</strong>
-                      <div class="phone-header-actions">
-                        <button data-action="notifications" aria-label="Notifications" class="notification-button">♧<span id="notice-count">1</span></button>
-                        <button data-chat-open="admin" aria-label="Admin chats" class="chat-header-button">
-                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3 1.5-7A8 8 0 1 1 20 11Z"/><path d="M7 9h9M7 13h6"/></svg>
-                          <span id="admin-chat-count" hidden></span>
-                        </button>
-                      </div>
-                    </header>
-
-                    <div class="app-content" id="admin-content" tabindex="0" aria-label="Scrollable admin app"></div>
-                    <div class="phone-scroll-track" aria-hidden="true"><i></i></div>
-                    <button type="button" class="phone-scroll-cue" data-scroll-demo aria-label="Scroll inside the demo app"><span aria-hidden="true">↕</span> Scroll to explore</button>
-
-                    <footer class="android-bar" aria-label="Admin app navigation">
-                      <button data-screen="home" data-device-nav="admin" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></button>
-                      <button data-screen="leads" data-device-nav="admin" aria-label="Leads"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="2"/><path d="M8 17c0-4 8-4 8 0"/></svg><span>Leads</span></button>
-                      <button data-screen="calls" data-device-nav="admin" aria-label="Calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4c-1 3-3 4-5 3C9 19 5 15 3 8c-1-2 0-4 3-5Z"/></svg><span>Calls</span></button>
-                    </footer>
-                  </div>
-                </div>
-
-                <!-- Employee Phone Handset (Toggled via Workspace) -->
-                <div class="phone employee-phone" hidden>
-                  <div class="phone-screen">
-                    <div class="statusbar">
-                      <span>9:41</span>
-                      <span class="camera"></span>
-                      <span class="status-icons" aria-label="Full signal, Wi-Fi connected, battery full">
-                        <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="1" y="9" width="3" height="4" rx="1"/><rect x="6" y="6" width="3" height="7" rx="1"/><rect x="11" y="3" width="3" height="10" rx="1"/><rect x="16" y="0" width="3" height="13" rx="1"/></svg>
-                        <svg viewBox="0 0 20 15" aria-hidden="true"><path d="M0 4C5-1 15-1 20 4l-2 2C13 2 7 2 2 6Zm4 4c3-3 9-3 12 0l-2 2c-2-2-6-2-8 0Zm4 4a3 3 0 0 1 4 0l-2 3Z"/></svg>
-                        <svg class="status-battery" viewBox="0 0 27 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3"/><path d="M25 5v4"/><rect x="3" y="3" width="18" height="8" rx="1" fill="currentColor" stroke="none"/></svg>
-                      </span>
-                    </div>
-
-                    <nav class="workspace-switch" aria-label="Switch workspace">
-                      <div class="workspace-segments">
-                        <button data-workspace="admin" aria-pressed="false">Admin</button>
-                        <button data-workspace="agent" aria-pressed="true">Employee</button>
-                      </div>
-                      <button class="employee-picker" data-employee-picker data-current-employee aria-expanded="false" aria-controls="employee-mode-users">Priya ▾</button>
-                      <div class="phone-user-menu" id="employee-mode-users" hidden>
-                        <span>Switch employee</span>
-                        <button data-switch-employee="Priya Sharma">Priya Sharma</button>
-                        <button data-switch-employee="Rahul Verma">Rahul Verma</button>
-                      </div>
-                    </nav>
-
-                    <header class="app-header">
-                      <button data-action="agent-back" aria-label="Employee back">‹</button>
-                      <strong id="agent-title">My workspace</strong>
-                      <div class="phone-header-actions">
-                        <button data-agent-screen="notifications" aria-label="Employee notifications" class="notification-button">♧</button>
-                        <button data-chat-open="agent" aria-label="Employee chats" class="chat-header-button">
-                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3 1.5-7A8 8 0 1 1 20 11Z"/><path d="M7 9h9M7 13h6"/></svg>
-                          <span id="agent-chat-count" hidden></span>
-                        </button>
-                      </div>
-                    </header>
-
-                    <div class="app-content" id="agent-content" tabindex="0"></div>
-                    <div class="phone-scroll-track" aria-hidden="true"><i></i></div>
-                    <button type="button" class="phone-scroll-cue" data-scroll-demo aria-label="Scroll inside the demo app"><span aria-hidden="true">↕</span> Scroll to explore</button>
-
-                    <footer class="android-bar" aria-label="Employee app navigation">
-                      <button data-agent-screen="home" data-device-nav="agent" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/></svg><span>Home</span></button>
-                      <button data-agent-screen="leads" data-device-nav="agent" aria-label="Leads"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="9" r="2"/><path d="M8 17c0-4 8-4 8 0"/></svg><span>Leads</span></button>
-                      <button data-agent-screen="calls" data-device-nav="agent" aria-label="Calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4c-1 3-3 4-5 3C9 19 5 15 3 8c-1-2 0-4 3-5Z"/></svg><span>Calls</span></button>
-                    </footer>
-                  </div>
-                </div>
+                <iframe id="crm-app-frame" src="workspace.html" title="Interactive Radhabrij CRM workspace"></iframe>
               </div>
             </div>
           </div>
@@ -522,16 +416,5 @@
     </div>
   </footer>
 
-  <!-- Phone Form Modal & Toast -->
-  <dialog id="form-dialog" class="phone-form-modal" aria-modal="true" aria-labelledby="form-heading">
-    <section class="phone-form-sheet">
-      <div class="modal-head">
-        <h2 id="form-heading"></h2>
-        <button class="close" data-action="close-form" aria-label="Close form">×</button>
-      </div>
-      <div id="form-body"></div>
-    </section>
-  </dialog>
-  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

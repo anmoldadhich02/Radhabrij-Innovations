@@ -10,6 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeBtn = document.getElementById("crm-theme-btn");
   const resetBtn = document.getElementById("crm-reset-btn");
 
+  const frame = document.getElementById("crm-app-frame");
+  frame.addEventListener("load", () => {
+    frame.contentDocument.querySelector(".device-stage").dataset.phoneTheme = device.dataset.phoneTheme;
+  });
+
   // Mobile Navigation Drawer Toggle
   const burger = document.querySelector(".mobile-burger");
   const overlay = document.getElementById("mobile-menu-overlay");
@@ -65,10 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       themeBtn.setAttribute("aria-pressed", String(nextTheme === "dark"));
       themeBtn.textContent = nextTheme === "dark" ? "Light Mode" : "Dark Mode";
       
-      // Sync internal toggle buttons if any
-      document.querySelectorAll("[data-set-phone-theme]").forEach(btn => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.setPhoneTheme === nextTheme));
-      });
+      frame.contentDocument.querySelector('.device-stage').dataset.phoneTheme = nextTheme;
     });
   }
 
@@ -76,17 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       if (confirm("Reset CRM demo data? All simulated leads, calls and notes will be restored to default showroom state.")) {
-        if (typeof seed === "function") {
-          data = seed();
-          serial = 10;
-          if (typeof call !== "undefined" && call) {
-            clearInterval(callTimer);
-            call = null;
-          }
-          if (typeof render === "function") render("home");
-          if (typeof renderAgent === "function") renderAgent();
-          if (typeof notify === "function") notify("Demo data restored to initial factory state");
-        }
+        frame.contentWindow.location.reload();
       }
     });
   }
@@ -135,51 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     setTimeout(() => {
-      if (action === "99acres" && typeof receive === "function") {
-        receive("99acres");
-      } else if (action === "magicbricks" && typeof receive === "function") {
-        receive("Magicbricks");
-      } else if (action === "housing" && typeof receive === "function") {
-        receive("Housing.com");
-      } else if (action === "assign") {
-        if (typeof phoneSwitchWorkspace === "function") {
-          phoneSwitchWorkspace("admin");
-        }
-        const unassigned = data.leads.find(l => !l.agent) || data.leads[0];
-        if (unassigned && typeof phoneAssignOpen === "function") {
-          selected = unassigned.id;
-          if (typeof render === "function") render("detail");
-          phoneAssignOpen(unassigned);
-        }
-      } else if (action === "call") {
-        const lead = data.leads.find(l => l.agent) || data.leads[0];
-        if (lead) {
-          if (typeof openAgent === "function") {
-            openAgent(lead.agent || "Priya Sharma", "detail");
-          }
-          agentLead = lead.id;
-          if (typeof startCall === "function") {
-            startCall("agent", lead.id);
-          }
-        }
-      } else if (action === "gps") {
-        if (typeof phoneSwitchWorkspace === "function") {
-          phoneSwitchWorkspace("admin");
-        }
-        if (typeof render === "function") {
-          render("gps");
-        }
-        data.gps.sharing = true;
-        data.gps.offline = false;
-        if (typeof playRoute === "function") {
-          playRoute();
-        }
-      } else if (action === "whatsapp") {
-        const lead = data.leads[0];
-        if (lead && typeof chatOpenThread === "function") {
-          chatOpenThread("admin", lead.id, lead.agent || "Admin");
-        }
-      }
+      frame.contentWindow.runShowcaseWorkflow(action);
     }, 400);
   });
 });
