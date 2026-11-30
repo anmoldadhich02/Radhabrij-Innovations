@@ -805,41 +805,6 @@ a {
   z-index: 1;
 }
 
-/* Expanded Fullscreen Overlay Mode */
-#device.expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: rgba(5, 7, 14, 0.95);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-#device.expanded .crm-device-scene {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-#device.expanded .crm-device-chassis {
-  width: min(420px, 92vw);
-  height: min(840px, 88vh);
-}
-
-#device.expanded .crm-hardware-action,
-#device.expanded .crm-hardware-volume-up,
-#device.expanded .crm-hardware-volume-down,
-#device.expanded .crm-hardware-power {
-  display: none;
-}
-
 /* =========================================================================
    CAPABILITIES SECTION (.erp-capabilities) — 3x2 Glass Cards Grid
    ========================================================================= */

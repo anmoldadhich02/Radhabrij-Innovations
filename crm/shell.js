@@ -1,12 +1,11 @@
 // =========================================================================
 // RADHABRIJ CRM SHOWCASE HOST CONTROLLER
-// Manages device state, expand mode, theme toggle, workflows & simulation triggers
+// Manages device state, theme toggle, workflows & simulation triggers
 // =========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
   const device = document.getElementById("device");
   const phoneChassis = document.getElementById("phone-chassis");
-  const expandBtn = document.getElementById("crm-expand-btn");
   const themeBtn = document.getElementById("crm-theme-btn");
   const resetBtn = document.getElementById("crm-reset-btn");
 
@@ -40,26 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
-  // Expand / Collapse Fullscreen Mode
-  function setExpanded(isOpen) {
-    if (!device || !expandBtn) return;
-    device.classList.toggle("expanded", isOpen);
-    expandBtn.setAttribute("aria-pressed", String(isOpen));
-    expandBtn.textContent = isOpen ? "Collapse" : "Expand";
-  }
-
-  if (expandBtn) {
-    expandBtn.addEventListener("click", () => {
-      setExpanded(!device.classList.contains("expanded"));
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && device?.classList.contains("expanded")) {
-      setExpanded(false);
-    }
-  });
 
   // Dark / Light Theme Toggle in Frame
   if (themeBtn) {
